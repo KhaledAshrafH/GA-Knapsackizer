@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover.png" alt="GA Knapsackizer cover" width="100%" />
+<img src="assets/GA-Knapsackizer-cover-rounded.png" alt="GA Knapsackizer cover" width="100%" />
 
 # GA Knapsackizer
 
