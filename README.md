@@ -1,71 +1,72 @@
-# Genetic Algorithm Knapsackizer
+<div align="center">
 
-This repository contains a C++ program that solves the Knapsack Problem using a Genetic Algorithm. The Knapsack Problem is a classic optimization problem where we aim to maximize the total value of items to be packed in a knapsack, given the knapsack's weight capacity and a set of items with their respective weights and values.
+<img src="assets/cover.png" alt="GA Knapsackizer cover" width="100%" />
 
-## Problem Description
+# GA Knapsackizer
 
-The program takes an input file as input, which should be in the following format:
+**A genetic algorithm in C++ for the 0/1 knapsack problem: 1,374 binary chromosomes, roulette-wheel selection, one-point crossover and bit-flip mutation, reaching the exact optimum on 89% of runs over 20 test cases of up to 50 items.**
 
+<p>
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/CMake-064F8C?style=for-the-badge&logo=cmake&logoColor=white" alt="CMake" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
+
+<a href="https://khaledashraf.vercel.app/en/projects/ga-knapsackizer"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/GA-Knapsackizer/issues"><b>Report an Issue</b></a>
+
+</div>
+
+---
+
+## 📖 About
+
+**GA Knapsackizer** solves the **0/1 knapsack problem** with a **genetic algorithm**: choose which items to pack so their total value is as high as possible without going over the bag's capacity. Instead of trying all 2ⁿ combinations, it evolves a population of candidate packings over many generations.
+
+| | |
+|---|---|
+| 🧬 **Chromosome** | One bit per item: 1 = packed, 0 = left out |
+| 👥 **Population** | 1,374 chromosomes, 74 generations per test case |
+| 🎯 **Fitness** | Total value of the packed items, or **−1** if they are over capacity |
+| 🎡 **Selection** | Roulette wheel (chance proportional to fitness) |
+| ✂️ **Crossover** | One-point, tried for every pair of chromosomes with Pc = 0.5 |
+| 🎲 **Mutation** | Each bit flips with Pm = 0.05 |
+| 📈 **Result** | Exact optimum on **89 of 100** test-case runs; worst miss **0.16%** below the optimum |
+
+## 🔄 How It Works
+
+```mermaid
+flowchart LR
+    A[Read test case<br/>capacity · items] --> B[Random population<br/>1,374 bit strings]
+    B --> C[Fitness<br/>value, or −1 if too heavy]
+    C --> D[Roulette-wheel<br/>selection]
+    D --> E[One-point crossover<br/>Pc = 0.5]
+    E --> F[Bit-flip mutation<br/>Pm = 0.05]
+    F --> G{74 generations?}
+    G -- no --> C
+    G -- yes --> H[Print the best<br/>chromosome]
 ```
-Number of test cases
-Size of the knapsack
-Number of items
-Weight and value of each item
-```
 
-The program supports multiple test cases, and for each test case, it generates a solution using the Genetic Algorithm.
+## 📊 Results
 
-## Genetic Algorithm Implementation
+The sample input has **20 test cases**: four each with 5 and 10 items, and four each with 20, 30 and 50 items. The program was run **5 times**, and each answer was checked against the exact optimum from dynamic programming:
 
-The Genetic Algorithm implemented in this program follows these key steps:
+| Test cases | Items | Runs that found the optimum |
+|---|:-:|:-:|
+| 1–16 | 5 – 30 | **80 / 80** |
+| 17 | 50 | 5 / 5 |
+| 18 | 50 | 1 / 5 (others 6–13 short of 18,445) |
+| 19 | 50 | 2 / 5 (others 12–14 short of 21,959) |
+| 20 | 50 | 1 / 5 (others 5–30 short of 18,811) |
+| **All** | | **89 / 100**, worst gap 0.16% |
 
-1. **Chromosome Representation**: The algorithm uses a binary, one-dimensional chromosome to represent the solution. Each gene in the chromosome represents whether an item is selected (1) or not (0) to be included in the knapsack.
+The committed [`Output.txt`](Output.txt) is a run where all 20 totals are optimal. One full run takes about a minute.
 
-2. **Population Initialization**: The initial population of solutions is created using a user-defined population size. Each solution is randomly generated, ensuring that it satisfies the constraints of the problem.
+## 📝 Input and Output
 
-3. **Individual Evaluation**: The fitness of each solution in the population is evaluated based on its total value. The fitness function calculates the total value of the selected items in the knapsack.
+`input.txt`: the number of test cases, then for each one the capacity, the number of items, and one `weight value` pair per item (blank lines are ignored):
 
-4. **Selection**: The selection process, known as roulette whale selection, chooses the parent solutions with a higher probability of selection based on their rank in the population. Solutions with higher fitness have a better chance of being selected for reproduction.
-
-5. **Crossover**: The crossover operation combines genetic material from two parent solutions to create offspring solutions. The program uses a one-point crossover technique to create new solutions.
-
-6. **Mutation**: The mutation operation introduces random changes in the offspring solutions to maintain diversity in the population. The mutation rate is a user-defined parameter that determines the probability of a gene being flipped.
-
-7. **Reproduction**: The new offspring solutions replace the previous generation solutions in the population, ensuring the population size remains constant.
-
-8. **Termination**: The algorithm continues iterating through the steps mentioned above for a specified number of generations or until a termination condition is met. In this program, the termination condition is the completion of a fixed number of iterations (e.g., `numOfIterations`).
-
-## Usage
-
-To use this program, follow the steps below:
-
-1. Prepare an input file in the specified format with the test cases and their details.
-
-2. Compile the C++ program, ensuring that the necessary dependencies are installed.
-
-3. Run the compiled program, providing the input file as input.
-
-4. The program will output the results for each test case, including the selected items, their weights, and values.
-
-## Parameters
-
-The Genetic Algorithm implemented in this program uses the following parameters:
-
-- `populationSize`: The size of the population (e.g., `1374`).
-- `numOfIterations`: The number of generations (e.g., `74`).
-- `Pc`: The crossover rate, determining the probability of performing crossover (e.g., `0.5`).
-- `Pm`: The mutation rate, determining the probability of introducing random changes (e.g., `0.05`).
-- `cnt`: A counter variable (e.g., `0`, for tracking iterations or other purposes).
-
-You can modify these parameters in the source code to customize the behavior of the algorithm.
-
-## Example
-
-Consider the following input:
-
-```
-2
-
+```text
+20
 14
 5
 4 1
@@ -73,19 +74,12 @@ Consider the following input:
 1 22
 3 23
 3 6
-
-28
-5
-10 27
-9 27
-8 12
-8 28
-3 23
+...
 ```
 
-The program will produce the following output:
+Output for each test case:
 
-```
+```text
 Testcase 1:
 Number of selected items: 4
 Total Value: 58
@@ -93,28 +87,52 @@ Item 2: Weight = 7, Value = 7
 Item 3: Weight = 1, Value = 22
 Item 4: Weight = 3, Value = 23
 Item 5: Weight = 3, Value = 6
-
-Testcase 2:
-Number of selected items: 4
-Total Value: 90
-Item 2: Weight = 9, Value = 27
-Item 3: Weight = 8, Value = 12
-Item 4: Weight = 8, Value = 28
-Item 5: Weight = 3, Value = 23
 ```
 
-In the first test case, the knapsack has a capacity of 14, and there are 5 items available. The algorithm selects 4 items with a total value of 58. The selected items are item 2, 3, 4, and 5, with their respective weights and values provided.
+## 🛠️ Tech Stack
 
-In the secondtest case, the knapsack has a capacity of 28, and there are 5 items available. The algorithm selects 4 items with a total value of 90. The selected items are item 2, 3, 4, and 5, with their respective weights and values provided.
+| Area | Technologies |
+|---|---|
+| **Language** | C++20 (GCC: uses `<bits/stdc++.h>`) |
+| **Build** | CMake 3.23+ |
+| **CI** | GitHub Actions: CMake build on Ubuntu |
+| **Algorithm** | Binary chromosomes, Fitness = total value, −1 if over capacity, Roulette-wheel selection, One-point crossover (Pc = 0.5), Bit-flip mutation (Pm = 0.05) |
 
-## Conclusion
+## 📁 Project Structure
 
-The Knapsack Problem Genetic Algorithm implemented in this program provides a solution to the optimization problem of maximizing the total value of items in a knapsack. By using a genetic algorithm approach, it explores different combinations of items and evolves a population of solutions over generations to find an optimal or near-optimal solution.
+```text
+GA-Knapsackizer
+├── main.cpp                               # Chromosome and GA classes, main loop
+├── CMakeLists.txt
+├── Khaled Ashraf - knapsack_input.txt     # 20 test cases (copy to input.txt)
+├── Output.txt                             # output of one full run
+└── .github/workflows/
+    ├── cmake.yml                          # build on every push (ctest finds no tests)
+    └── generator-generic-ossf-slsa3-publish.yml   # SLSA provenance on release (no releases exist)
+```
 
-## Contributing
+## 🚀 Getting Started
 
-Contributions are welcome! If you find any issues or have suggestions for improvement, please open an issue or submit a pull request.
+**Prerequisites:** GCC with C++20 (or CMake 3.23+).
 
-## License
+```bash
+git clone https://github.com/KhaledAshrafH/GA-Knapsackizer.git
+cd GA-Knapsackizer
+cp "Khaled Ashraf - knapsack_input.txt" input.txt
+g++ -std=c++20 -O2 -o knapsack main.cpp
+./knapsack
+```
 
-This program is licensed under the [MIT License](LICENSE.md).
+With CMake: `cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`, then run `./build/KnapsackProblem` from the folder that holds `input.txt`. To change the population size, number of generations, Pc or Pm, edit the constants at the top of `main.cpp`.
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
